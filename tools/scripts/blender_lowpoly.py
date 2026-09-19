@@ -58,6 +58,26 @@ bpy.ops.object.modifier_apply(modifier="dec")
 bpy.ops.object.shade_smooth()
 print(f"LOW verts {len(low.data.vertices)} faces {len(low.data.polygons)} from {tri}")
 
+# 2b. close it underneath, as the vanilla ebony helm is (0 open edges; the
+# chitin helm, an open visor, has 46). The generator's shell is double: from
+# below the inside wall showed and the neck ended in nothing. A face whose
+# normal points towards the helm's centre is inside wall; drop those, then cap
+# the neck opening they leave.
+import bmesh
+bm = bmesh.new(); bm.from_mesh(low.data)
+cen = sum((v.co for v in bm.verts), Vector()) / len(bm.verts)
+inner = [f for f in bm.faces if f.normal.dot(f.calc_center_median() - cen) < 0]
+bmesh.ops.delete(bm, geom=inner, context="FACES")
+loose = [v for v in bm.verts if not v.link_faces]
+bmesh.ops.delete(bm, geom=loose, context="VERTS")
+edges = [e for e in bm.edges if e.is_boundary]
+loops = bmesh.ops.holes_fill(bm, edges=edges, sides=0)
+bmesh.ops.triangulate(bm, faces=bm.faces[:])
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+open_left = sum(1 for e in bm.edges if e.is_boundary)
+print(f"CAP dropped {len(inner)} inner faces, filled {len(loops['faces'])} holes, open edges left {open_left}")
+bm.to_mesh(low.data); bm.free(); low.data.update()
+
 # 3. UV
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
@@ -80,19 +100,20 @@ def bake(kind, name, colorspace):
     img.colorspace_settings.name = colorspace
     tex.image = img
     bpy.ops.object.select_all(action="DESELECT")
-    high.select_set(kind == "NORMAL"); low.select_set(True)
+    high.select_set(True); low.select_set(True)
     bpy.context.view_layer.objects.active = low
-    bpy.ops.object.bake(type=kind, use_selected_to_active=(kind == "NORMAL"),
+    bpy.ops.object.bake(type=kind, use_selected_to_active=True,
                         cage_extrusion=dim * 0.012, max_ray_distance=dim * 0.03,
                         margin=8, normal_space="TANGENT")
     img.filepath_raw = os.path.join(outd, name + ".png"); img.file_format = "PNG"; img.save()
     print(f"BAKED {name}")
 
 bake("NORMAL", "helm_n", "Non-Color")
-# AO on the high mesh, transferred: bake AO of the low itself (cheap, reads the big shapes)
-high.hide_render = True
+# AO from the HIGH mesh, like the normals. Baked off the low mesh alone it came
+# out as dark blotches fixed to the helm (Faig, 19.09): the decimated shell
+# shadowed itself in patches that follow no plate.
+scene.cycles.samples = 128
 bake("AO", "helm_ao", "Non-Color")
-high.hide_render = False
 
 # 5. export
 bpy.ops.object.select_all(action="DESELECT")

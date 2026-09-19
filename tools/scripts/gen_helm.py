@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """A generated helmet into the game: Blender's low-poly OBJ + baked maps ->
 a NIF, its textures, and a small plugin that puts it on a vanilla helmet.
 
@@ -7,8 +7,11 @@ a NIF, its textures, and a small plugin that puts it on a vanilla helmet.
 
 Axes: blender_lowpoly.py leaves the helm Z-up, face towards -Y. A Morrowind
 bodypart is Y-up with +Z forward (nif_write.fit), so (x, y, z) -> (x, z, -y),
-a proper rotation. Blender writes OBJ texture V bottom-up; DDS rows run
-top-down, so V is flipped.
+a proper rotation. UV goes through as Blender wrote it. Flipping V (on the
+theory that OBJ runs bottom-up and DDS top-down) was measured wrong on
+19.09: the helm sampled the black gaps between UV islands and wore dark
+blotches that neither the AO nor the normal map explained. Unflipped, clean.
+`--vflip` is kept only to reproduce that.
 
 `--depth` squeezes nose-to-nape before fitting. The generated helm came out
 1.36 times deeper than wide and read as the ebony helm; a head is about 1.15.
@@ -90,11 +93,13 @@ def main():
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--armour", default="chitin helm")
     ap.add_argument("--depth", type=float, default=0.85)
+    ap.add_argument("--vflip", action="store_true")
     a = ap.parse_args()
 
     v, uv, t = read(os.path.join(a.src, "helm_low.obj"))
     v = np.column_stack([v[:, 0], v[:, 2], -v[:, 1] * a.depth])
-    uv = np.column_stack([uv[:, 0], 1.0 - uv[:, 1]])
+    if a.vflip:
+        uv = np.column_stack([uv[:, 0], 1.0 - uv[:, 1]])
     mw = os.path.join(a.src, "helm_low_mw.obj")
     write(mw, v, uv, t)
     ext = np.ptp(v, 0)
