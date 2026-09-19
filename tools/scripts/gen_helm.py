@@ -47,6 +47,8 @@ from obj import read, write  # noqa: E402
 DONOR = "meshes/a/a_ebony_helmet.nif"
 TEX = "zenar_helm_gen"
 MESH = "zenar_gen\\helm.nif"
+MESH_DIAG = "zenar_gen\\helm_diag.nif"
+TEX_DIAG = "zenar_diag_grid"
 BODY_ID = "zenar_gen_helm"
 PLUGIN = "zenar_gen_helm.esp"
 MASTER_JSON = os.path.join(ROOT, "..", "Morrowind reborn", "tools", "cache", "Morrowind.json")
@@ -65,33 +67,61 @@ def textures(src, tex_dir):
     write_bgra(os.path.join(tex_dir, TEX + "_n.dds"), np.dstack([n, np.full(n.shape[:2], 255, np.uint8)]))
 
 
-def plugin(out, armour_id):
-    with open(MASTER_JSON, encoding="utf-8") as f:
-        recs = json.load(f)
+def grid_texture(path, size=1024, cells=16):
+    """Method 2 of CLAUDE.md: hue by column, lightness by row, an F in every
+    cell - position and handedness readable off any patch on screen."""
+    import colorsys
+    from PIL import ImageDraw
+    im = Image.new("RGB", (size, size)); d = ImageDraw.Draw(im); c = size // cells
+    for i in range(cells):
+        for j in range(cells):
+            r, g, b = colorsys.hls_to_rgb(i / cells, 0.25 + 0.5 * j / (cells - 1), 0.9)
+            d.rectangle([i * c, j * c, (i + 1) * c - 1, (j + 1) * c - 1], fill=(int(r * 255), int(g * 255), int(b * 255)))
+            x, y, w = i * c + c // 4, j * c + c // 5, max(3, c // 10)
+            d.rectangle([x, y, x + w, y + c * 3 // 5], fill=0)
+            d.rectangle([x, y, x + c // 2, y + w], fill=0)
+            d.rectangle([x, y + c // 4, x + c // 3, y + c // 4 + w], fill=0)
+    write_dxt(path, np.dstack([np.asarray(im), np.full((size, size), 255, np.uint8)]), "dxt1")
+
+
+def repointed(recs, armour_id, body_id, mesh):
     armour = next(r for r in recs if r.get("type") == "Armor" and r["id"].lower() == armour_id.lower())
-    armour["mesh"] = MESH
+    armour = json.loads(json.dumps(armour))
+    armour["mesh"] = mesh
     for b in armour["biped_objects"]:
         if b["biped_object_type"] == "Head":
-            b["male_bodypart"] = BODY_ID
+            b["male_bodypart"] = body_id
             b["female_bodypart"] = ""
-    body = {"type": "Bodypart", "flags": "", "id": BODY_ID, "race": "", "mesh": MESH,
+    body = {"type": "Bodypart", "flags": "", "id": body_id, "race": "", "mesh": mesh,
             "data": {"part": "Head", "vampire": False, "flags": "", "bodypart_type": "Armor"}}
+    return [body, armour]
+
+
+def plugin(out, armour_id, diag_id):
+    """Two copies, one launch (CLAUDE.md, testing a mesh, method 3): the real
+    helm on `armour_id`, the same mesh in the diagnostic grid on `diag_id`."""
+    with open(MASTER_JSON, encoding="utf-8") as f:
+        recs = json.load(f)
+    records = repointed(recs, armour_id, BODY_ID, MESH) + repointed(recs, diag_id, BODY_ID + "_diag", MESH_DIAG)
     header = {"type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
-              "author": "Morrowind reborn", "description": "Generated helm on " + armour_id,
-              "num_objects": 2,
+              "author": "Morrowind reborn",
+              "description": f"Generated helm on {armour_id}, diagnostic copy on {diag_id}",
+              "num_objects": len(records),
               "masters": [["Morrowind.esm", os.path.getsize(os.path.join(ESM_DIR, "Morrowind.esm"))]]}
     js = os.path.join(out, "zenar_gen_helm.json")
     with open(js, "w", encoding="utf-8") as f:
-        json.dump([header, body, armour], f, indent=1)
+        json.dump([header] + records, f, indent=1)
     esp = os.path.join(out, PLUGIN)
     subprocess.run([os.path.join(ROOT, "tools", "bin", "tes3conv.exe"), js, esp], check=True)
-    print("plugin", esp, "->", armour_id)
+    print("plugin", esp, "->", armour_id, "+ diagnostic on", diag_id)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--armour", default="chitin helm")
+    ap.add_argument("--diag-armour", default="chitin_mask_helm",
+                    help="a second free record of the same slot for the grid copy")
     ap.add_argument("--depth", type=float, default=0.85)
     ap.add_argument("--vflip", action="store_true")
     a = ap.parse_args()
@@ -108,10 +138,12 @@ def main():
     textures(a.src, os.path.join(a.out, "Textures"))
     nif = os.path.join(a.out, "Meshes", *MESH.split("\\"))
     os.makedirs(os.path.dirname(nif), exist_ok=True)
-    subprocess.run([sys.executable, os.path.join(HERE, "nif_write.py"), mw,
-                    "--donor", DONOR, "--out", nif, "--uniform",
-                    "--texture", TEX + ".dds"], check=True)
-    plugin(a.out, a.armour)
+    for path, tex in ((nif, TEX), (os.path.join(a.out, "Meshes", *MESH_DIAG.split("\\")), TEX_DIAG)):
+        subprocess.run([sys.executable, os.path.join(HERE, "nif_write.py"), mw,
+                        "--donor", DONOR, "--out", path, "--uniform",
+                        "--texture", tex + ".dds"], check=True)
+    grid_texture(os.path.join(a.out, "Textures", TEX_DIAG + ".dds"))
+    plugin(a.out, a.armour, a.diag_armour)
 
 
 if __name__ == "__main__":
