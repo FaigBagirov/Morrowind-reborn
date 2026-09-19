@@ -31,7 +31,9 @@ $argline = @(
 # This file is UTF-8 with a BOM so Windows PowerShell reads the name right.
 $coord = 'E:\AI-models\LLM\coord\coord.py'
 $who = 'Контекст проекта'
-& C:\Python312\python.exe $coord gpu-take $who game "helmcheck: generated helm, two copies" 3 | Out-Null
+# --pid of this shell, not a session id: whoever runs the script owns the
+# booking, and coord.py drops it by itself if the shell dies mid-run.
+& C:\Python312\python.exe $coord gpu-take $who game "helmcheck: generated helm, two copies" 3 --pid $PID | Out-Null
 if ($LASTEXITCODE -ne 0) {
   & C:\Python312\python.exe $coord status
   throw "GPU booked by someone else (code $LASTEXITCODE) - see the status above; code 2 means write to the owner of the heavy job"
