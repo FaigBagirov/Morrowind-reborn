@@ -466,6 +466,36 @@ The rule is kept on better grounds - good geometry is sculpting rather than
 scripting, and a bad mesh sits under animation and collision - but **reusing
 someone else's mesh is now a working route**, not a theoretical one.
 
+## Generated armour lives on `gen-armor` - `HELM IN GAME ON CHITIN, 2026-09-19`
+
+Branch cut from `new-armor` at c4fbc4c, worktree `D:\Work\Morrowind reborn gen`.
+The Zenaric set made from generated models instead of downloaded ones, helm
+first; cuirass and the rest follow. Faig's decisions, all 19.09:
+
+- **Generators with no territorial licence only.** Hunyuan3D 2.x forbids its
+  output in the EU/UK/South Korea and Nexus Mods is British, so nothing from it
+  ships. In use: Pixal3D and TRELLIS.2 (MIT), run by the stack session
+  ("Main - Генерация 3Д моделей" for 3D questions). Shape only, no texture:
+  colour and material are ours.
+- **The sketch** is Gemini round 7, `refs/helmet/gemini-round7-final.png`;
+  every round and why the prompt changed is in `docs/Helmet_Sketch_Prompt.md`.
+  Similarity to Pragmata's Hugh helm is moderate and in the front face only.
+- **It goes on chitin for now**: `chitin helm` real, `chitin_mask_helm` the
+  diagnostic copy. The Daedric helms belong to the imported set on `new-armor`.
+- **Closed underneath**, as the vanilla ebony helm is: the engine hides the
+  head when a helm claims Head, and the open shell showed a void.
+- **Proportions are fixed on the mesh** (`--depth 0.77`), not by redrawing.
+
+Route and traps: `docs/Armour_Import_Instructions.md` section 11. Two lessons
+worth repeating here: the donor must be **one shape** (the Face of Terror is
+two, and its spiked mask showed through), and **UV goes through unflipped** -
+the flip put the helm on the black gaps between islands and read as shading.
+
+Open: a gap and a round hole on the left cheek (open edges from the decimated
+shell, right side clean); the lower edge sits high at the back, neck visible;
+the cap bakes black. The stack session is trying multi-view Pixal3D and finer
+TRELLIS.2 on the same sketch.
+
 ## The imported model lives on `new-armor`, not on master
 
 Faig asked on 2026-08-31 for master to stay playable while the imported suit is
