@@ -33,10 +33,19 @@ $coord = 'E:\AI-models\LLM\coord\coord.py'
 $who = 'Контекст проекта'
 # --pid of this shell, not a session id: whoever runs the script owns the
 # booking, and coord.py drops it by itself if the shell dies mid-run.
-& C:\Python312\python.exe $coord gpu-take $who game "helmcheck: generated helm, two copies" 3 --pid $PID | Out-Null
-if ($LASTEXITCODE -ne 0) {
-  & C:\Python312\python.exe $coord status
-  throw "GPU booked by someone else (code $LASTEXITCODE) - see the status above; code 2 means write to the owner of the heavy job"
+# Code 1 = queued behind someone: wait our turn (the queue is kept in order),
+# up to 20 minutes, then leave the queue rather than block it.
+$waited = 0
+while ($true) {
+  & C:\Python312\python.exe $coord gpu-take $who game "helmcheck: generated helm, two copies" 3 --pid $PID | Out-Null
+  $code = $LASTEXITCODE
+  if ($code -eq 0) { break }
+  if ($code -ne 1 -or $waited -ge 1200) {
+    & C:\Python312\python.exe $coord gpu-cancel $who | Out-Null
+    & C:\Python312\python.exe $coord status
+    throw "GPU not ours (code $code after $waited s) - see the status above; code 2 means write to the owner of the heavy job"
+  }
+  Start-Sleep -Seconds 20; $waited += 20
 }
 $p = Start-Process $exe -ArgumentList $argline -PassThru
 Write-Output "pid $($p.Id)"
