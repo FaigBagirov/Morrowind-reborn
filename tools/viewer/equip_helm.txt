@@ -1,2 +1,2 @@
-player->AddItem "daedric_terrifying_helm" 1
-player->Equip "daedric_terrifying_helm"
+player->AddItem "chitin helm" 1
+player->Equip "chitin helm"

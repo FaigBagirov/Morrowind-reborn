@@ -3,8 +3,8 @@
 #     powershell -File tools/scripts/helmcheck.ps1 [-Data tools\build\gen-helm]
 #
 # Same harness as fitcheck.ps1 (ToddTest, no sound, static viewer camera, F12
-# on a timer, closed by pid), but no plugin: the helmet is a loose NIF that
-# overrides the Daedric Face of Terror by path, so the vanilla record carries it.
+# on a timer, closed by pid), with the helm's own small plugin: zenar_gen_helm.esp
+# repoints one vanilla helmet (chitin, for now) at the generated mesh.
 param(
   [string]$Data = "tools\build\gen-helm",
   [int]$LoadSeconds = 45,
@@ -18,7 +18,7 @@ $argline = @(
   '--replace', 'config', '--config', "`"$cfg`"",
   '--data', "`"$wt\$Data`"",
   '--data', "`"$wt\tools\viewer`"",
-  '--content', 'zenar_viewer.omwscripts',
+  '--content', 'zenar_gen_helm.esp', '--content', 'zenar_viewer.omwscripts',
   '--skip-menu', '--start', 'ToddTest', '--no-sound',
   '--script-run', "`"$wt\tools\viewer\$Equip`""
 ) -join ' '

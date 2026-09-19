@@ -209,3 +209,49 @@ Faig: a broad highlight reads as lighter paint, not shine.
 - Wolf: `--drop-flat-dark ankle_r,ankle_l` removes the black body material on
   its joint rings (`--drop-blue` there would also cut the dark teal plates).
 
+
+## 11. A generated rigid helm (gen-armor, 2026-09-19)
+
+Route for a piece that comes out of an image-to-3D generator (Pixal3D,
+TRELLIS.2): no rig, no texture, a double UDF shell of ~100k vertices.
+
+    blender -b --factory-startup --python tools/scripts/blender_lowpoly.py -- <gen.glb> <game_dir> --faces 5000
+    python tools/scripts/gen_helm.py <game_dir> tools/build/gen-helm [--armour "chitin helm"] [--depth 0.77]
+    powershell -File tools/scripts/helmcheck.ps1      # 8 F12 shots, closes itself
+    powershell -File tools/scripts/helmlook.ps1       # for Faig: free camera, stays open
+
+- **Donor must be one shape.** The Face of Terror has two (helm + spiked
+  mask); nif_write replaced the first and the vanilla mask showed through.
+  Count `NiTriShapeData` in the donor before using it. The ebony helm has one
+  and is head-sized, so it is also the size reference.
+- **A plugin, not a loose override by path.** Overriding
+  `a_daedric_terrifying_h.nif` works in dev but not in play, where
+  DaedricArmor.esp points the helms elsewhere, and it changes the ground
+  model too. `gen_helm.py` writes a Bodypart plus the chosen armour record
+  repointed, whole. Faig: the generated set goes on chitin for now; the
+  Daedric helms belong to the imported set on `new-armor`.
+- **Proportions are fixed on the mesh**, not by redrawing the sketch:
+  `--depth` squeezes nose-to-nape (1.50 -> 1.16 at 0.77).
+- **Diagnostic grid first** when the question is "is it mine, which way does
+  it face": paint the helm with the F-grid, turn `_n` off, look.
+
+Looking at the result (taught by the new-armor session):
+- Sheet of all 8 shots cropped around the head, x 760-1160, y 0-360 of
+  1920x1080; then x2 crops of about 180x180 on the front and side shots.
+- Order: is it there and facing forward; size (gap at the neck, head
+  poking through); tilt and mirroring; holes; only then texture and shine.
+- Only F12 shots; game-control frames can be stale. local_look for a first
+  glance only, on a downscaled sheet.
+- For Faig to orbit it himself: no zenar_viewer (it takes the camera), add
+  `zenar_camera_prefs.omwscripts`, no Stop-Process. Tab third person, wheel
+  zoom. The console key needs the English layout.
+- In the play profile with TEST1: the launch line from CLAUDE.md plus
+  `--data tools\build\gen-helm --content zenar_gen_helm.esp`. Whether
+  `--script-run` works together with `--load-savegame` is untested.
+- Ask the stack session ("Генерация 3Д моделей") before every launch; the
+  game and the local models share 6 GB.
+
+Open after the first look (19.09): the lower edge sits high at the back and
+side, the helm seems pitched a few degrees forward; the normal map shows no
+visible relief yet; the texture is blotchy from AO baked off the low mesh.
+Faig asked to look himself before the texture is changed.
