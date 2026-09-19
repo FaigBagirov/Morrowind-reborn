@@ -1,4 +1,4 @@
-# One look at a generated helmet in the dev profile, start to screenshots.
+﻿# One look at a generated helmet in the dev profile, start to screenshots.
 #
 #     powershell -File tools/scripts/helmcheck.ps1 [-Data tools\build\gen-helm]
 #
@@ -26,6 +26,16 @@ $argline = @(
   '--skip-menu', '--start', 'ToddTest', '--no-sound',
   '--script-run', "`"$wt\tools\viewer\$Equip`""
 ) -join ' '
+# The shared GPU booking (E:\AI-models\LLM\coord\coord.py, Faig 19.09): game
+# first when nobody has started; a heavy job over 2 minutes old makes it wait.
+# This file is UTF-8 with a BOM so Windows PowerShell reads the name right.
+$coord = 'E:\AI-models\LLM\coord\coord.py'
+$who = 'Контекст проекта'
+& C:\Python312\python.exe $coord gpu-take $who game "helmcheck: generated helm, two copies" 3 | Out-Null
+if ($LASTEXITCODE -ne 0) {
+  & C:\Python312\python.exe $coord status
+  throw "GPU booked by someone else (code $LASTEXITCODE) - see the status above; code 2 means write to the owner of the heavy job"
+}
 $p = Start-Process $exe -ArgumentList $argline -PassThru
 Write-Output "pid $($p.Id)"
 Start-Sleep -Seconds $LoadSeconds
@@ -35,4 +45,5 @@ $dir = $log.Matches[0].Groups[1].Value.Trim()
 & (Join-Path $PSScriptRoot 'shot.ps1') -Target $p.Id -Count 18 -GapSeconds 3 -Dir $dir 2>&1 | Select-Object -Last 3
 Write-Output "shots $dir"
 Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+& C:\Python312\python.exe $coord gpu-release $who | Out-Null
 Write-Output "closed"
