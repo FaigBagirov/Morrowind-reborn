@@ -30,8 +30,8 @@ with no row in this ledger is the defect this file exists to catch.
 
 ## Where it stands, 2026-09-20
 
-26 claims: **14 delivered** - two of them with the wording still open
-(`NEEDS REVISION`) and three still `PROPOSED` - **1 partial**, **10 with no
+26 claims: **15 delivered** - two of them with the wording still open
+(`NEEDS REVISION`) and four still `PROPOSED` - **1 partial**, **9 with no
 carrier at all**, one of which is Skyrim's and not ours to carry, and **1
 mechanic designed and never built**.
 
@@ -60,11 +60,11 @@ reads and sees constantly.
 
 ## The gaps, worst first
 
-1. **Corprus is a weapon and nobody says so** (`C14`, *Morrowind Canon* Part 3a).
-   The claim recasts the whole main quest from a cure to a shutdown, and not one
-   line in the game carries it. Divayth Fyr comes closest - "Not the disease" -
-   and stops there. This is the largest hole in the ledger: the game's own plot
-   is the thing the canon reinterprets, and the reinterpretation is unspoken.
+1. ~~**Corprus is a weapon and nobody says so**~~ (`C14`). **Closed
+   2026-09-20**, second pass of the programme: Divayth Fyr says it, in the
+   mandatory part of the main quest - both choice branches of the potion
+   offer - and his old god explanation under *the divine disease* is retracted
+   in the same change set so the three replies agree. Wording `PROPOSED`.
 2. **Azura and the prophecy** (`C21`, *Shared* Part 6). The prophecy is the
    spine of Morrowind and Azura appears at the end of it. The canon says she is
    an analytical input and the prophecy a forecast. No carrier. Ashlander wise
