@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Записи, написанные вручную</title><style>
+:root { --bg:#fbfaf7; --fg:#1d1c1a; --mute:#6b6760; --line:#e4e0d8;
+  --del-bg:#fbe3e1; --del-fg:#9b1c14; --ins-bg:#dcf2e0; --ins-fg:#15632b;
+  --kw:#8a5a00; --card:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#171614; --fg:#ece9e3; --mute:#a29d93; --line:#34312c;
+  --del-bg:#4a1f1c; --del-fg:#ffb4ab; --ins-bg:#16391f; --ins-fg:#9be3ab;
+  --kw:#f0c068; --card:#201f1c; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:780px; margin:0 auto; padding:20px 16px 80px; }
+h1 { font-size:1.35rem; margin:0 0 6px; }
+h2 { font-size:1.05rem; margin:34px 0 10px; padding-top:10px;
+  border-top:1px solid var(--line); }
+h2 small, .meta { color:var(--mute); font-weight:normal; font-size:.85rem; }
+.legend, .summary { color:var(--mute); font-size:.92rem; margin:6px 0; }
+.legend del, .legend ins, .legend u { font-size:.92rem; }
+nav { columns:2 220px; font-size:.9rem; margin:14px 0 0; }
+nav a { color:inherit; } nav div { break-inside:avoid; }
+.e { background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:10px 12px; margin:10px 0; }
+.who { font-weight:600; } .n { color:var(--mute); font-weight:normal; }
+.t { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:4px; }
+.gap { color:var(--mute); text-align:center; margin:4px 0; }
+del { background:var(--del-bg); color:var(--del-fg); text-decoration:line-through; }
+ins { background:var(--ins-bg); color:var(--ins-fg); text-decoration:none; }
+u.kw { text-decoration:underline dotted; text-decoration-color:var(--kw);
+  text-underline-offset:3px; }
+.note { color:var(--kw); font-size:.85rem; margin-top:4px; }
+</style></head>
+<body><main>
+<h1>Записи, написанные вручную</h1>
+<p class="summary">2 записи в 2 группах, говорящих: 2. В 1 из них слово темы оставлено нарочно (подчёркнуто).</p>
+<p class="legend"><del>зачёркнуто</del> — было, <ins>зелёным</ins> — стало,
+<u class="kw">подчёркнуто</u> — слово темы, оставленное ради ссылки.
+Серым после имени — id записи и правила, которые её изменили.</p>
+<nav><div><a href="#g0">Daedric</a> <span class="meta">1</span></div><div><a href="#g1">Zenar</a> <span class="meta">1</span></div></nav>
+<h2 id="g0">Daedric <small>1</small></h2><div class="e" id="n1"><div><span class="n">№ 1</span> <span class="who">Garothmuk gro-Muzgub</span> <span class="meta">175141918339729660 · HAND-WRITTEN</span></div><div class="t"><u class="kw" title="слово темы: оставлено, чтобы работала ссылка на тему">Daedric</u> weapons are made from raw ebony which has been refined using the craft and magical substances of the lesser minions of Oblivion. The process is not a pleasant one for the <del>Daedra</del><ins>Zenar</ins> involved, and the weapons retain echoes of preternaturally prolonged suffering endured during manufacture. <del>Daedric</del><ins>Zenaric</ins> weapons are the most rare and expensive weapons known in Tamriel.<ins> Daedra, daedra. I&#x27;ve hauled their ironwork with these hands. It doesn&#x27;t care what you call it. Neither do they, probably. It&#x27;s priests who need a word for a thing before they can be frightened of it properly.</ins></div><div class="note">«Daedric» оставлено нарочно: без него перестанет работать ссылка на тему.</div></div><h2 id="g1">Zenar <small>1</small></h2><div class="e" id="n2"><div><span class="n">№ 2</span> <span class="who">Yagrum Bagarn</span> <span class="meta">yagrum_bagarn.txt · HAND-WRITTEN (new)</span></div><div class="t"><ins>Zenar. Yes. That is the word, and it is theirs, not ours. I heard it spoken before your grandfathers&#x27; grandfathers were born, and I did not understand then what I was being told. They do not name themselves after us, you see. The Temple calls them not-our-ancestors. They call themselves a people, and they call the ones your priests kneel to by a name one letter apart. Think about what that means, and then think about why nobody has told you. My people had another name. We stamped it on the housings so the apprentices would not forget who built the thing they were taking apart.</ins></div></div>
+</main></body></html>

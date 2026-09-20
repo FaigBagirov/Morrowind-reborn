@@ -30,10 +30,26 @@ with no row in this ledger is the defect this file exists to catch.
 
 ## Where it stands, 2026-09-20
 
-26 claims: **13 delivered** - two of them with the wording still open
-(`NEEDS REVISION`) and two still `PROPOSED` - **2 partial**, **10 with no
+26 claims: **14 delivered** - two of them with the wording still open
+(`NEEDS REVISION`) and three still `PROPOSED` - **1 partial**, **10 with no
 carrier at all**, one of which is Skyrim's and not ours to carry, and **1
 mechanic designed and never built**.
+
+**Changed 2026-09-20**, first pass of Faig's programme: place what the canon
+already wrote and nobody had placed. *Morrowind Canon* Part 5 holds six
+"grumble lines"; only the `Zenar` topic replies had been built from them. Two
+were placed, no new text composed:
+
+* **Yagrum Bagarn** now ends his `Zenar` reply with the canon's own sentences
+  about the housings, which is `C16`, the Dwemer claim: they took apart what
+  someone else had built. That row moves from partial to delivered.
+* **Garothmuk gro-Muzgub**, the smith at Suran, carries the line the canon
+  wrote for "a drunk smuggler". No smuggler in the game has an actor-filtered
+  reply in a voice that line fits; he already explains, in his own reply, how
+  the weapons are made. It is a second carrier for `C02`.
+
+The remaining four grumble lines say what the `Zenar` replies already say, in
+other mouths, so placing them would repeat rather than deliver.
 
 What is delivered rests on a small number of records: one hand-written book in
 81 copies, three Caius Cosades replies in Balmora, the invented `Zenar` topic
@@ -73,10 +89,10 @@ reads and sees constantly.
    in the engine's own voice: `Cast Cost`, "a magical shield", `Mage`,
    `College of Destruction`. The UI says Charge in one line and Cast Cost in
    the next.
-7. **The Heart as a reactor** (`C15`) and **the Dwemer as reverse-engineers**
-   (`C16`). Both are load-bearing for the setting and both rest on vanilla text
-   that merely fails to contradict them. *Morrowind Canon* Part 5 drafted a
-   Yagrum Bagarn line that states the Dwemer case, and it was never placed.
+7. **The Heart as a reactor** (`C15`). Load-bearing, and resting on vanilla
+   text that merely fails to contradict it. Its neighbour `C16`, the Dwemer as
+   reverse-engineers, was closed on 2026-09-20 by placing the line the canon
+   had already written for Yagrum Bagarn.
 8. **The rest, in order of how visible the absence is**: the beast forms
    (`C23`), the elements as by-products of a job list (`C20`), racial capacity
    as trace density (`C25`), one medium and three routes (`C19`). Meridia

@@ -213,7 +213,7 @@ def main():
     entries = json.load(open(args.text, encoding="utf-8"))
 
     def wanted(e):
-        hand = e["rules"] == "HAND-WRITTEN"
+        hand = e["rules"].startswith("HAND-WRITTEN")
         if args.ids is not None and e["record_id"] not in args.ids:
             return False
         if args.what == "replies":

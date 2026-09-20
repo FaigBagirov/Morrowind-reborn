@@ -686,6 +686,18 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print("Wrote", os.path.relpath(diff_path, root))
+    # Replies under an invented topic have no "before" - they are new records,
+    # not rewrites - but they still have to be readable in the diff view, or a
+    # whole class of our text is invisible to the person approving it.
+    for topic, replies in new_topics.items():
+        for reply in replies:
+            texts.append({
+                "route": "plugin", "record_type": "INFO",
+                "record_id": reply["file"], "field": "text", "topic": topic,
+                "speaker": reply["speaker"], "rules": "HAND-WRITTEN (new)",
+                "before": "", "after": reply["text"],
+            })
+
     # Build directory, not reports: whole book texts on both sides are a few
     # megabytes, and they regenerate from the masters in seconds.
     os.makedirs(args.out_build, exist_ok=True)
