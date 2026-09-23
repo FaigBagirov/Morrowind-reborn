@@ -1005,13 +1005,20 @@ On the user's Windows machine:
 
 ## Git
 
-**Work on `master` directly. Branches only when there is a reason.** The user
-finds a branch-and-PR round trip for every change set more friction than it is
-worth on a solo repo, and said so on 2026-08-28. Commit to `master` and push.
+**Every session commits on its own branch. `master` moves only with Faig's
+permission.** His words, 2026-09-24, given to every session on the machine:
+"Пусть они комитят просто в отдельной ветке. В основную ветку только с моего
+разрешения." Asked whether the orchestrator was exempt, because it had been
+merging the forks' branches itself, he said no: "Насчет мастера тебе придется
+со мной советоваться."
 
-Reach for a branch when the change is genuinely risky or wants review before it
-lands - a transform that rewrites many records, a change to the masters
-pipeline, anything the user asks to look at first. Say why when you do.
+So: commit freely and often on your branch, push it, and **ask before merging
+into `master`** - the orchestrator included. Say what the branch contains and
+what the merge would change; one yes covers one merge.
+
+This replaces the older rule of 2026-08-28, "work on master directly, branches
+only when there is a reason", which was written when one session worked alone.
+Several sessions now share the repository through worktrees.
 
 `gh` is installed and authenticated as `FaigBagirov`, so PRs, reviews and
 comments can all be driven from here when a branch is warranted.
