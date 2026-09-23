@@ -60,7 +60,7 @@ and "Main - Генерация 3Д моделей (fork)", which owns 3D generat
 
 | Line of work | Session | Worktree, branch | State, 2026-09-19 |
 | --- | --- | --- | --- |
-| Everything, this file, merges | "Main - Orchestrator - Morrowind reborn code local" | `D:\Work\Morrowind reborn`, `master` | |
+| Everything, this file, merges | "Main - Orchestrator - Morrowind reborn code local" | `D:\Work\Morrowind reborn orch`, branch `orchestrator`; the main folder `D:\Work\Morrowind reborn` is left on `master` | merges into `master` only with Faig's yes, since 2026-09-24 |
 | Texts - books, dialogue, the rule-rewritten replies, canon wording | "Text fork - Morrowind reborn code local (fork)" | `D:\Work\Morrowind reborn 2`, `secondary` | just made |
 | Imported armour: Zenar (Ageless model) on Daedric, Wolf power armour on Dwemer | "Morrowind reborn code - armor" | `D:\Work\Morrowind reborn armor`, `new-armor` | both worn on screen; **paused until the weekend** by Faig. Next: merge master, skin arms, hands and thighs. Blocker: no vanilla donor carries the full bone set for skinned arms |
 | Generated armour: a helm from a sketch, then the cuirass | "Своя модель брони" (sidebar: "Контекст проекта и память сессий") | `D:\Work\Morrowind reborn gen`, `gen-armor`, cut from `new-armor` | helm on `chitin helm` with its grid copy on `chitin_mask_helm`, on screen; waiting for new generations to compare. Its own plugin `zenar_gen_helm.esp`. Leaves `new-armor` alone |
@@ -1014,7 +1014,13 @@ merging the forks' branches itself, he said no: "Насчет мастера т�
 
 So: commit freely and often on your branch, push it, and **ask before merging
 into `master`** - the orchestrator included. Say what the branch contains and
-what the merge would change; one yes covers one merge.
+what the merge would change; one yes covers one merge. His wording the same
+day: "Ты можешь создать свою собственную ветку и коммитить туда. А когда уже
+что-то серьезное, уже спрашивать меня, чтобы перенести это в мастер."
+
+The orchestrator's own branch is **`orchestrator`**, in its own worktree
+`D:\Work\Morrowind reborn orch`. The main folder stays on `master`, so that a
+sister reading files there sees what is merged rather than what is in progress.
 
 This replaces the older rule of 2026-08-28, "work on master directly, branches
 only when there is a reason", which was written when one session worked alone.
